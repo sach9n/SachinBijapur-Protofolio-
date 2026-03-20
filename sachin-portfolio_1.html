@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sachin Bijapur — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Geist+Mono:wght@300;400;500&family=Bricolage+Grotesque:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body,a,button{cursor:none!important}
+
+/* ─── TOKENS ─── */
+[data-theme="dark"]{
+  --bg:#0C0C10;--bg2:#111118;--card:#14141C;
+  --border:rgba(255,255,255,.07);--border-h:rgba(255,255,255,.15);
+  --ink:#E8E4DC;--ink2:#A09C94;--muted:#5A5650;
+  --faint:rgba(255,255,255,.04);
+  --red:#E05252;--blue:#4A7BF7;--gold:#D4A843;--green:#4DB87A;
+  --warm:rgba(255,255,255,.12);
+  --hero-r:#0A0A0F;
+  --nav-bg:rgba(12,12,16,.88);
+  --strip-bg:#0A0A0F;
+  --about-bg:#0A0A0F;
+  --exp-bg:#0C0C10;
+}
+[data-theme="light"]{
+  --bg:#F5F1E8;--bg2:#EDE9DC;--card:#FFFFFF;
+  --border:rgba(0,0,0,.08);--border-h:rgba(0,0,0,.18);
+  --ink:#0A0A0F;--ink2:#4A4640;--muted:#8A8680;
+  --faint:rgba(0,0,0,.04);
+  --red:#C0392B;--blue:#1B4FD8;--gold:#B8860B;--green:#2E8B57;
+  --warm:rgba(0,0,0,.06);
+  --hero-r:#0A0A0F;
+  --nav-bg:rgba(245,241,232,.92);
+  --strip-bg:#0A0A0F;
+  --about-bg:#0A0A0F;
+  --exp-bg:#EDE9DC;
+}
+body{background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+
+/* grain */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9980;opacity:.035;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ─── CURSOR ─── */
+#cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
+#cur-r{width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;transform:translate(-50%,-50%);opacity:.5;transition:width .18s,height .18s,border-color .4s}
+#cur-d{position:absolute;top:50%;left:50%;width:5px;height:5px;background:var(--red);border-radius:50%;transform:translate(-50%,-50%);transition:background .4s}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 56px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,border-color .3s,padding .25s;border-bottom:1px solid transparent}
+nav.sc{background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--border);padding:13px 56px}
+.n-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--ink);text-decoration:none;letter-spacing:.02em;transition:color .4s}
+.n-logo b{color:var(--red);font-weight:400;transition:color .4s}
+.n-links{display:flex;gap:2px}
+.n-links a{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:6px 14px;border-radius:100px;transition:background .15s,color .15s}
+.n-links a:hover,.n-links a.act{color:var(--ink);background:var(--faint)}
+.n-right{display:flex;align-items:center;gap:10px}
+
+/* THEME TOGGLE */
+.t-btn{width:50px;height:27px;border-radius:100px;background:var(--bg2);border:1.5px solid var(--border);position:relative;display:flex;align-items:center;padding:3px;transition:background .4s,border-color .4s}
+.t-knob{width:19px;height:19px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;transition:transform .3s,background .4s}
+[data-theme="light"] .t-knob{transform:translateX(23px)}
+.t-ico{pointer-events:none;user-select:none}
+
+/* ─── HERO ─── */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+.hero-l{padding:140px 56px 80px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--border);position:relative;z-index:2;transition:border-color .4s}
+
+.badge{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);display:inline-flex;align-items:center;gap:8px;margin-bottom:48px;transition:color .4s}
+.b-dot{width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0;animation:blink 2.5s ease-in-out infinite;transition:background .4s}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.65)}}
+
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.2vw,5.6rem);font-weight:300;line-height:.93;letter-spacing:-.03em;color:var(--ink);margin-bottom:36px;transition:color .4s}
+h1 em{font-style:italic;color:var(--red);transition:color .4s}
+
+.h-desc{font-size:.875rem;color:var(--ink2);line-height:1.9;max-width:420px;margin-bottom:44px;padding-left:16px;border-left:2px solid var(--border-h);transition:color .4s,border-color .4s}
+.h-desc strong{color:var(--ink);font-weight:600;transition:color .4s}
+
+.h-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:60px}
+.bp{background:var(--ink);color:var(--bg);padding:12px 28px;border-radius:100px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s;display:inline-flex;align-items:center;gap:8px}
+.bp:hover{background:var(--red);color:#fff}
+.bg{border:1.5px solid var(--border);color:var(--ink2);padding:12px 28px;border-radius:100px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.bg:hover{color:var(--ink);border-color:var(--border-h)}
+
+.h-stats{display:flex;gap:32px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--border);transition:border-color .4s}
+.stat .sl{font-family:'Geist Mono',monospace;font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;transition:color .4s}
+.stat .sv{font-size:.78rem;font-weight:600;color:var(--ink2);transition:color .4s}
+
+.scroll-h{position:absolute;bottom:36px;left:56px;display:flex;align-items:center;gap:12px;opacity:.35}
+.s-line{width:34px;height:1px;background:var(--ink);overflow:hidden;position:relative}
+.s-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--red);animation:sl 2s ease-in-out infinite}
+@keyframes sl{0%{left:-100%}100%{left:100%}}
+.s-txt{font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+
+/* Hero right */
+.hero-r{background:var(--hero-r);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.h-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:38px 38px}
+.blob{position:absolute;border-radius:50%;filter:blur(88px);pointer-events:none}
+.corner{position:absolute;width:44px;height:44px;opacity:.15}
+.c-tl{top:26px;left:26px;border-top:1px solid #E8E4DC;border-left:1px solid #E8E4DC}
+.c-br{bottom:26px;right:26px;border-bottom:1px solid #E8E4DC;border-right:1px solid #E8E4DC}
+
+.h-art{position:relative;z-index:2;width:290px}
+.art-name{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;font-style:italic;color:#E8E4DC;line-height:.93;margin-bottom:4px}
+.art-role{font-family:'Geist Mono',monospace;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:#7A6A58;margin-bottom:40px}
+.frames{display:flex;flex-direction:column;gap:9px}
+.fr{border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:13px 16px;background:rgba(255,255,255,.018)}
+.fr-lbl{font-family:'Geist Mono',monospace;font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:#7A6A58;margin-bottom:6px}
+.fr-t{font-size:.8rem;font-weight:600;color:#E8E4DC;margin-bottom:2px;opacity:.9}
+.fr-s{font-size:.68rem;color:rgba(232,228,220,.38)}
+.fr-bg{height:1.5px;background:rgba(255,255,255,.06);border-radius:1px;margin-top:9px}
+.fr-fg{height:100%;border-radius:1px;background:var(--red);width:0;transition:width 1.4s .7s ease-out}
+
+/* ─── MARQUEE ─── */
+.mq{background:var(--strip-bg);padding:12px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.mq-t{display:flex;animation:mq 26s linear infinite;white-space:nowrap}
+.mq-t:hover{animation-play-state:paused}
+.mi{font-family:'Geist Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:0 26px;flex-shrink:0}
+.sep{color:var(--red);opacity:.6}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── LAYOUT ─── */
+.mw{max-width:1100px;margin:0 auto;padding:0 56px}
+.sec{padding:96px 0}
+.ey{font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:block;transition:color .4s}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.6vw,3.4rem);font-weight:300;line-height:1.05;letter-spacing:-.025em;color:var(--ink);margin-bottom:40px;transition:color .4s}
+h2 em{font-style:italic;color:var(--red);transition:color .4s}
+.rule{width:20px;height:1.5px;background:var(--red);margin:0 0 42px;transition:background .4s}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s,transform .75s}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.15s}.d3{transition-delay:.25s}.d4{transition-delay:.37s}
+
+/* ─── WORK ─── */
+.w-list{display:flex;flex-direction:column;gap:3px}
+.case{display:grid;grid-template-columns:1fr 390px;border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;transition:border-color .22s,transform .22s,box-shadow .22s;background:var(--card)}
+.case:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:0 14px 60px rgba(0,0,0,.2)}
+[data-theme="light"] .case:hover{box-shadow:0 14px 60px rgba(0,0,0,.07)}
+.c-body{padding:50px 50px;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s}
+.c-num{font-family:'Geist Mono',monospace;font-size:.56rem;letter-spacing:.14em;color:var(--muted);margin-bottom:14px;transition:color .4s}
+.c-tag{font-family:'Geist Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px;display:flex;align-items:center;gap:6px;transition:color .4s}
+.c-tag::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--red);animation:blink 2s infinite;transition:background .4s}
+.c-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;line-height:1.05;letter-spacing:-.025em;color:var(--ink);margin-bottom:14px;transition:color .4s}
+.c-title em{font-style:italic;color:var(--red);transition:color .4s}
+.c-desc{font-size:.835rem;color:var(--ink2);line-height:1.88;margin-bottom:22px;max-width:370px;transition:color .4s}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:34px}
+.pill{font-size:.64rem;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--faint);color:var(--ink2);border:1px solid var(--border);transition:background .4s,color .4s,border-color .4s}
+.c-cta{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:color .2s}
+.case:hover .c-cta{color:var(--red)}
+.arr{display:inline-block;transition:transform .2s}
+.case:hover .arr{transform:translateX(5px)}
+
+/* Case visual */
+.c-vis{background:var(--hero-r);position:relative;overflow:hidden;min-height:330px}
+.v-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:30px 30px}
+.vblob{position:absolute;border-radius:50%;filter:blur(65px);pointer-events:none}
+
+/* Phone */
+.phone{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:136px;height:272px;border-radius:21px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.1);overflow:hidden}
+.notch{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:38px;height:9px;background:#0A0A0F;border-radius:100px;z-index:5}
+
+/* ── MovieMax screen ── */
+.mm{padding:20px 8px 6px}
+.mm-sb{height:1.5px;width:64%;background:rgba(255,255,255,.1);margin:0 auto 5px;border-radius:1px}
+.mm-st{font-family:monospace;font-size:4.5px;color:rgba(255,255,255,.18);text-align:center;letter-spacing:.08em;margin-bottom:8px}
+.sr{display:flex;gap:2.5px;justify-content:center;margin-bottom:2.5px}
+.s{width:11px;height:10px;border-radius:2.5px}
+.sa{background:rgba(224,82,82,.55);border:1px solid rgba(224,82,82,.3)}
+.sb{background:rgba(74,123,247,.42);border:1px solid rgba(74,123,247,.25)}
+.sc2{background:rgba(212,168,67,.38);border:1px solid rgba(212,168,67,.22)}
+.sx{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.04)}
+.mm-leg{padding:8px 8px 0;display:flex;flex-direction:column;gap:3px}
+.lr{display:flex;align-items:center;gap:4px}
+.ld{width:5px;height:5px;border-radius:50%}
+.lt{font-size:5px;color:rgba(255,255,255,.28);letter-spacing:.05em;font-family:monospace}
+
+/* ── ClearTest screen ── */
+.ct{padding:18px 9px 6px}
+.ct-pg{height:1.5px;background:rgba(74,123,247,.55);border-radius:1px;margin-bottom:11px;width:52%}
+.ct-c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:7px;margin-bottom:5px}
+.ct-ln{height:1.5px;border-radius:1px;background:rgba(255,255,255,.12);margin-bottom:2.5px}
+.ct-btn{background:rgba(74,123,247,.55);border-radius:4px;padding:5px;display:flex;justify-content:center;margin-top:7px}
+.ct-bl{height:1.5px;width:36%;border-radius:1px;background:rgba(255,255,255,.5)}
+
+/* ── EcoEats screen ── */
+.ee{padding:18px 9px 6px}
+.ee-hd{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.ee-ic{width:14px;height:14px;border-radius:3px;background:rgba(77,184,122,.45)}
+.ee-hl{height:1.5px;flex:1;background:rgba(255,255,255,.14);border-radius:1px}
+.ee-tm{background:rgba(77,184,122,.12);border:1px solid rgba(77,184,122,.25);border-radius:4px;padding:5px 7px;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.ee-td{width:4px;height:4px;border-radius:50%;background:rgba(77,184,122,.85);animation:blink 1.6s infinite}
+.ee-tls{flex:1;display:flex;flex-direction:column;gap:2px}
+.ee-tl{height:1.5px;border-radius:1px;background:rgba(255,255,255,.1)}
+.ee-zs{display:flex;gap:2.5px;margin-bottom:6px}
+.ee-z{flex:1;border-radius:3.5px;padding:4px 3px;border:1px solid}
+.ee-zg{background:rgba(77,184,122,.1);border-color:rgba(77,184,122,.25)}
+.ee-zb{background:rgba(74,123,247,.1);border-color:rgba(74,123,247,.25)}
+.ee-zr{background:rgba(224,82,82,.1);border-color:rgba(224,82,82,.25)}
+.ee-zl{height:1.5px;border-radius:1px;background:rgba(255,255,255,.1);margin-bottom:1.5px}
+.ee-ch{display:flex;flex-direction:column;gap:2.5px}
+.ee-ch-r{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:3.5px;padding:4.5px 6px;display:flex;align-items:center;gap:4px}
+.ee-ch-d{width:4.5px;height:4.5px;border-radius:50%;flex-shrink:0}
+.ee-ch-l{height:1.5px;flex:1;border-radius:1px;background:rgba(255,255,255,.09)}
+
+/* ─── ABOUT (dark always) ─── */
+.about{background:var(--about-bg)}
+.about-g{display:grid;grid-template-columns:1.1fr 1fr;gap:68px;align-items:start}
+.about h2{color:#E8E4DC}
+.about .ey{color:#D4A843}
+.about .rule{background:#D4A843}
+.ap{font-size:.875rem;color:rgba(232,228,220,.52);line-height:1.92;margin-bottom:16px}
+.ap strong{color:#E8E4DC;font-weight:600}
+.pq{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;font-style:italic;color:#D4A843;line-height:1.65;border-left:2px solid rgba(212,168,67,.3);padding-left:20px;margin-bottom:32px}
+.certs{display:flex;flex-direction:column;gap:8px}
+.cert{display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 15px}
+.cert-i{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0}
+.cert-n{font-size:.78rem;font-weight:600;color:#E8E4DC;margin-bottom:2px}
+.cert-m{font-size:.65rem;color:rgba(232,228,220,.32);font-family:'Geist Mono',monospace;letter-spacing:.04em}
+
+/* ─── SKILLS ─── */
+.skills-sec{background:var(--bg2);transition:background .4s}
+.sk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sk-c{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:26px 22px;transition:border-color .2s,background .4s}
+.sk-c:hover{border-color:var(--border-h)}
+.sk-ic{font-size:1.15rem;margin-bottom:13px}
+.sk-n{font-size:.86rem;font-weight:700;color:var(--ink);margin-bottom:11px;transition:color .4s}
+.sk-tags{display:flex;flex-wrap:wrap;gap:4px}
+.sk-t{font-size:.63rem;font-weight:500;background:var(--faint);color:var(--ink2);border:1px solid var(--border);border-radius:100px;padding:3px 9px;transition:background .4s,color .4s,border-color .4s}
+
+/* ─── EXPERIENCE ─── */
+.exp{background:var(--exp-bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .4s,border-color .4s}
+.exp-row{display:grid;grid-template-columns:185px 1fr;gap:40px;padding:38px 0;border-bottom:1px solid var(--border);transition:border-color .4s}
+.exp-row:last-child{border-bottom:none}
+.ep{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.06em;color:var(--muted);line-height:1.7;transition:color .4s}
+.eb{display:inline-flex;background:var(--faint);border:1px solid var(--border);border-radius:100px;padding:3px 10px;font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;transition:background .4s,border-color .4s,color .4s}
+.er{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:3px;transition:color .4s}
+.ec{font-size:.78rem;font-weight:600;color:var(--blue);margin-bottom:13px;transition:color .4s}
+.epts{list-style:none;display:flex;flex-direction:column;gap:5px}
+.epts li{font-size:.78rem;color:var(--ink2);padding-left:13px;position:relative;line-height:1.65;transition:color .4s}
+.epts li::before{content:'›';position:absolute;left:0;color:var(--red);font-size:.9rem;font-weight:700;transition:color .4s}
+
+/* ─── CONTACT ─── */
+.ct-card{background:var(--hero-r);border-radius:14px;padding:68px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden}
+.ct-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 18% 60%,rgba(74,123,247,.1) 0%,transparent 58%),radial-gradient(ellipse at 84% 15%,rgba(224,82,82,.07) 0%,transparent 50%);pointer-events:none}
+.ct-ttl{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;line-height:1.05;letter-spacing:-.025em;color:#E8E4DC;margin-bottom:12px;position:relative;z-index:1}
+.ct-ttl em{font-style:italic;color:#D4A843}
+.ct-sb{font-size:.82rem;color:rgba(232,228,220,.48);line-height:1.92;position:relative;z-index:1}
+.ct-ls{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.ct-lk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 15px;text-decoration:none;transition:.2s}
+.ct-lk:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.ct-ico{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+.ct-lt{font-size:.78rem;font-weight:600;color:#E8E4DC}
+.ct-ld{font-size:.65rem;color:rgba(232,228,220,.32);margin-top:2px;font-family:'Geist Mono',monospace;letter-spacing:.04em}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--border);padding:24px 56px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--bg);transition:background .4s,border-color .4s}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:var(--ink2);transition:color .4s}
+.f-txt{font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.06em;color:var(--muted);transition:color .4s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav,nav.sc{padding:15px 22px}
+  .n-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-l{padding:96px 22px 56px;border-right:none;border-bottom:1px solid var(--border)}
+  .hero-r{min-height:340px}
+  .mw{padding:0 22px}
+  .about-g{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .c-vis{min-height:230px}
+  .c-body{padding:34px 26px}
+  .sk-g{grid-template-columns:1fr 1fr}
+  .exp-row{grid-template-columns:1fr}
+  .ct-card{grid-template-columns:1fr;padding:42px 28px;gap:32px}
+  footer{padding:18px 22px}
+}
+@media(max-width:540px){
+  h1{font-size:2.6rem}
+  .h-stats{gap:18px}
+  .sk-g{grid-template-columns:1fr}
+}
+
+/* ─── HELLO MODAL ─── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:5000;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;
+  transition:opacity .35s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+
+.modal{
+  position:relative;
+  background:var(--hero-r);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;
+  padding:56px 48px 48px;
+  width:min(480px,92vw);
+  text-align:center;
+  transform:translateY(28px) scale(.96);
+  transition:transform .38s cubic-bezier(.34,1.44,.64,1),opacity .35s;
+  opacity:0;
+  overflow:hidden;
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);opacity:1}
+
+/* glow inside modal */
+.modal::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(74,123,247,.12) 0%,transparent 60%);pointer-events:none}
+
+/* close btn */
+.modal-close{
+  position:absolute;top:16px;right:18px;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:rgba(232,228,220,.6);font-size:1rem;line-height:32px;text-align:center;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.12);color:#E8E4DC}
+
+/* waving hand */
+.modal-hand{
+  font-size:4rem;line-height:1;margin-bottom:16px;display:block;
+  animation:wave-hand 1.8s ease-in-out infinite;
+  transform-origin:70% 80%;
+}
+@keyframes wave-hand{
+  0%,100%{transform:rotate(0deg)}
+  15%{transform:rotate(20deg)}
+  30%{transform:rotate(-8deg)}
+  45%{transform:rotate(16deg)}
+  60%{transform:rotate(-4deg)}
+  75%{transform:rotate(10deg)}
+}
+
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;font-style:italic;
+  color:#E8E4DC;margin-bottom:6px;line-height:1.1;
+}
+.modal-sub{
+  font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(232,228,220,.35);margin-bottom:36px;
+}
+
+.modal-links{display:flex;flex-direction:column;gap:10px}
+.modal-link{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:14px 18px;text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s;
+  position:relative;z-index:1;
+  text-align:left;
+}
+.modal-link:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);transform:translateY(-2px)}
+
+.ml-icon{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.ml-icon.wa{background:rgba(37,211,102,.15)}
+.ml-icon.mail{background:rgba(74,123,247,.15)}
+
+.ml-label{font-size:.82rem;font-weight:700;color:#E8E4DC;margin-bottom:2px}
+.ml-value{font-size:.7rem;color:rgba(232,228,220,.42);font-family:'Geist Mono',monospace;letter-spacing:.03em}
+
+.ml-arrow{margin-left:auto;color:rgba(232,228,220,.3);font-size:.9rem;transition:transform .2s,color .2s;flex-shrink:0}
+.modal-link:hover .ml-arrow{transform:translateX(4px);color:rgba(232,228,220,.7)}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"><div id="cur-r"><div id="cur-d"></div></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="n-logo">S<b>.</b>Bijapur</a>
+  <div class="n-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#exp">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="n-right">
+    <button class="t-btn" id="tBtn" aria-label="Toggle theme">
+      <div class="t-knob" id="tKnob"><span class="t-ico" id="tIco">🌙</span></div>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-l">
+    <div>
+      <div class="badge rv"><span class="b-dot"></span>Open to full-time roles — Bengaluru</div>
+      <h1 class="rv d1">Making the<br/><em>confusing</em><br/>feel obvious.</h1>
+      <p class="h-desc rv d2"><strong>Product Designer</strong> who finds the problem behind the problem. I work at the intersection of user behaviour, research, and the ethics of what happens when design gets the decision wrong.</p>
+      <div class="h-ctas rv d3">
+        <a href="#work" class="bp">↓&ensp;See my work</a>
+        <button class="bg" id="sayHelloBtn">Say hello</button>
+      </div>
+      <div class="h-stats rv d4">
+        <div class="stat"><div class="sl">Based in</div><div class="sv">Bengaluru, KA</div></div>
+        <div class="stat"><div class="sl">Experience</div><div class="sv">1+ yr industry</div></div>
+        <div class="stat"><div class="sl">Craft</div><div class="sv">Mobile · UX · Product</div></div>
+        <div class="stat"><div class="sl">Tools</div><div class="sv">Figma · FigJam</div></div>
+      </div>
+    </div>
+    <div class="scroll-h"><div class="s-line"></div><span class="s-txt">Scroll</span></div>
+  </div>
+
+  <div class="hero-r">
+    <div class="h-grid"></div>
+    <div class="blob" style="width:260px;height:260px;background:rgba(74,123,247,.11);top:-50px;right:-40px"></div>
+    <div class="blob" style="width:180px;height:180px;background:rgba(224,82,82,.08);bottom:60px;left:20px"></div>
+    <div class="corner c-tl"></div>
+    <div class="corner c-br"></div>
+    <div class="h-art rv d2">
+      <div class="art-name">Sachin<br/>Bijapur</div>
+      <div class="art-role">Product Designer</div>
+      <div class="frames">
+        <div class="fr">
+          <div class="fr-lbl">Core philosophy</div>
+          <div class="fr-t">Closing the confirmation gap</div>
+          <div class="fr-s">When apps succeed but users don't</div>
+          <div class="fr-bg"><div class="fr-fg" data-w="78%"></div></div>
+        </div>
+        <div class="fr">
+          <div class="fr-lbl">Active case studies</div>
+          <div class="fr-t">Movie Max · ClearTest · EcoEats</div>
+          <div class="fr-s">Cinema · Healthcare · Food delivery</div>
+          <div class="fr-bg"><div class="fr-fg" data-w="100%"></div></div>
+        </div>
+        <div class="fr">
+          <div class="fr-lbl">Design approach</div>
+          <div class="fr-t">Experience-first · Trust-focused</div>
+          <div class="fr-s">Research → Friction → Solution</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-t">
+    <span class="mi">UX Design</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Product Thinking</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">User Research</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Figma</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Trust-Focused Design</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Decision Architecture</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Cinema Booking</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Healthcare India</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Food Delivery</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Mobile UX</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Bengaluru</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">UX Design</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Product Thinking</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">User Research</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Figma</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Trust-Focused Design</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Decision Architecture</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Cinema Booking</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Healthcare India</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Food Delivery</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Mobile UX</span><span class="sep">&nbsp;·&nbsp;</span>
+    <span class="mi">Bengaluru</span><span class="sep">&nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ═══════ WORK ═══════ -->
+<section id="work">
+<div class="mw sec">
+  <span class="ey rv">Selected Work</span>
+  <h2 class="rv">Case studies that go<br/><em>all the way through.</em></h2>
+  <div class="rule rv"></div>
+  <div class="w-list">
+
+    <!-- 01 MOVIE MAX -->
+    <a class="case rv" href="https://sach9n.github.io/Movie-max/" target="_blank" rel="noopener">
+      <div class="c-body">
+        <div>
+          <div class="c-num">01 /</div>
+          <div class="c-tag">Cinema · Consumer App · 2026</div>
+          <div class="c-title">Movie <em>Max</em></div>
+          <p class="c-desc">Redesigning cinema seat selection in India. Every booking app shows you a price grid. Movie Max shows you viewing angle, neck strain risk, and acoustic quality — because the seat you pick is the experience you get.</p>
+          <div class="pills">
+            <span class="pill">Seat Intelligence</span>
+            <span class="pill">36° Rule</span>
+            <span class="pill">Zone System</span>
+            <span class="pill">Calm Technology</span>
+            <span class="pill">Experience-First Design</span>
+            <span class="pill">7-Screen Prototype</span>
+          </div>
+        </div>
+        <span class="c-cta">Read case study&ensp;<span class="arr">→</span></span>
+      </div>
+      <div class="c-vis">
+        <div class="v-grid"></div>
+        <div class="vblob" style="width:180px;height:180px;background:rgba(224,82,82,.16);top:-40px;right:-30px"></div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="mm">
+            <div class="mm-sb"></div>
+            <div class="mm-st">SCREEN</div>
+            <div class="sr"><div class="s sa"></div><div class="s sa"></div><div class="s sa"></div><div class="s sa"></div><div class="s sa"></div><div class="s sa"></div></div>
+            <div class="sr"><div class="s sa"></div><div class="s sx"></div><div class="s sa"></div><div class="s sa"></div><div class="s sx"></div><div class="s sa"></div></div>
+            <div class="sr"><div class="s sb"></div><div class="s sb"></div><div class="s sb"></div><div class="s sb"></div><div class="s sb"></div><div class="s sb"></div></div>
+            <div class="sr"><div class="s sb"></div><div class="s sx"></div><div class="s sb"></div><div class="s sx"></div><div class="s sb"></div><div class="s sb"></div></div>
+            <div class="sr"><div class="s sc2"></div><div class="s sc2"></div><div class="s sc2"></div><div class="s sc2"></div><div class="s sc2"></div><div class="s sc2"></div></div>
+            <div class="sr"><div class="s sx"></div><div class="s sc2"></div><div class="s sc2"></div><div class="s sc2"></div><div class="s sc2"></div><div class="s sx"></div></div>
+            <div class="mm-leg">
+              <div class="lr"><div class="ld" style="background:rgba(224,82,82,.72)"></div><span class="lt">PRIME VIEW</span></div>
+              <div class="lr"><div class="ld" style="background:rgba(74,123,247,.68)"></div><span class="lt">GOOD VIEW</span></div>
+              <div class="lr"><div class="ld" style="background:rgba(212,168,67,.6)"></div><span class="lt">STANDARD</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 02 CLEARTEST -->
+    <a class="case rv d2" href="https://sach9n.github.io/Cleartest/" target="_blank" rel="noopener" style="margin-top:3px">
+      <div class="c-body">
+        <div>
+          <div class="c-num">02 /</div>
+          <div class="c-tag">Healthcare · Booking UX · 2026</div>
+          <div class="c-title">Clear<em>Test</em></div>
+          <p class="c-desc">Redesigning medical test booking in India. Every diagnostic platform competes on price. ClearTest competes on understanding — because health decisions made in confusion lead to wrong tests, wrong results, and preventable harm.</p>
+          <div class="pills">
+            <span class="pill">Clarity Before Commerce</span>
+            <span class="pill">Trust-Focused UX</span>
+            <span class="pill">Decision Architecture</span>
+            <span class="pill">Research-Backed</span>
+            <span class="pill">Healthcare India</span>
+          </div>
+        </div>
+        <span class="c-cta">Read case study&ensp;<span class="arr">→</span></span>
+      </div>
+      <div class="c-vis">
+        <div class="v-grid"></div>
+        <div class="vblob" style="width:180px;height:180px;background:rgba(74,123,247,.17);bottom:-35px;left:-25px"></div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="ct">
+            <div class="ct-pg"></div>
+            <div class="ct-c"><div class="ct-ln" style="width:66%"></div><div class="ct-ln" style="width:83%"></div><div class="ct-ln" style="width:50%"></div></div>
+            <div class="ct-c" style="background:rgba(74,123,247,.14);border-color:rgba(74,123,247,.28)">
+              <div class="ct-ln" style="width:58%;background:rgba(74,123,247,.45)"></div>
+              <div class="ct-ln" style="width:40%;background:rgba(74,123,247,.3)"></div>
+            </div>
+            <div class="ct-c"><div class="ct-ln" style="width:75%"></div><div class="ct-ln" style="width:53%"></div></div>
+            <div class="ct-btn"><div class="ct-bl"></div></div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 03 ECOEATS -->
+    <a class="case rv d3" href="https://sach9n.github.io/Ecoeats/#overview" target="_blank" rel="noopener" style="margin-top:3px">
+      <div class="c-body">
+        <div>
+          <div class="c-num">03 /</div>
+          <div class="c-tag">Food Delivery · Cancellation UX · 2026</div>
+          <div class="c-title">Eco<em>Eats</em></div>
+          <p class="c-desc">Redesigning food delivery cancellation. Every platform punishes users who cancel. EcoEats transforms a guilt-ridden dead end into three dignified choices — Gift a Friend, Rescue &amp; Resell, or a 30% Voucher — because cancellation doesn't need to be frustrating.</p>
+          <div class="pills">
+            <span class="pill">3-Tier Cancellation Flow</span>
+            <span class="pill">Zone Intelligence</span>
+            <span class="pill">Smart Delivery Window</span>
+            <span class="pill">No-Waste Design</span>
+            <span class="pill">Food Delivery India</span>
+          </div>
+        </div>
+        <span class="c-cta">Read case study&ensp;<span class="arr">→</span></span>
+      </div>
+      <div class="c-vis">
+        <div class="v-grid"></div>
+        <div class="vblob" style="width:180px;height:180px;background:rgba(77,184,122,.13);top:-35px;right:-25px"></div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="ee">
+            <div class="ee-hd"><div class="ee-ic"></div><div class="ee-hl"></div></div>
+            <div class="ee-tm"><div class="ee-td"></div><div class="ee-tls"><div class="ee-tl" style="width:80%"></div><div class="ee-tl" style="width:55%"></div></div></div>
+            <div class="ee-zs">
+              <div class="ee-z ee-zg"><div class="ee-zl"></div><div class="ee-zl" style="width:60%"></div></div>
+              <div class="ee-z ee-zb"><div class="ee-zl"></div><div class="ee-zl" style="width:55%"></div></div>
+              <div class="ee-z ee-zr"><div class="ee-zl"></div><div class="ee-zl" style="width:50%"></div></div>
+            </div>
+            <div class="ee-ch">
+              <div class="ee-ch-r"><div class="ee-ch-d" style="background:rgba(77,184,122,.85)"></div><div class="ee-ch-l"></div></div>
+              <div class="ee-ch-r"><div class="ee-ch-d" style="background:rgba(74,123,247,.85)"></div><div class="ee-ch-l"></div></div>
+              <div class="ee-ch-r"><div class="ee-ch-d" style="background:rgba(212,168,67,.85)"></div><div class="ee-ch-l"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about" class="about">
+<div class="mw sec">
+  <span class="ey rv">About me</span>
+  <div class="about-g">
+    <div>
+      <h2 class="rv">A designer who finds<br/><em>the problem behind</em><br/>the problem.</h2>
+      <div class="rule rv" style="background:#D4A843"></div>
+      <p class="ap rv">I'm a Product Designer based in Bengaluru. My work sits at the intersection of user behaviour, systems thinking, and the ethics of what happens when design gets the decision wrong.</p>
+      <p class="ap rv d2">Before design, I worked as a Sales &amp; Application Engineer at Caravan Oil Suppliers (Shell Lubricants) — sitting across from industrial customers, understanding exactly where their process broke. That background shaped how I approach problems: <strong>go where the friction is, don't guess from a desk.</strong></p>
+      <p class="ap rv d3">Every case study in this portfolio addresses the same pattern: a transaction completes, but the user never had the information to make the decision well. The app records a success. The person leaves uncertain, anxious, or in discomfort. I call this the <strong>confirmation screen gap</strong> — and closing it is what my work is about.</p>
+    </div>
+    <div>
+      <div class="pq rv d2">"The booking completes. The transaction succeeds. But the user arrives at the cinema with neck pain, books the wrong medical test, or gets penalised for a cancellation they couldn't avoid. The app called it a success. It wasn't."</div>
+      <div class="certs rv d3">
+        <div class="cert"><div class="cert-i">🎓</div><div><div class="cert-n">Google UX Design Certificate</div><div class="cert-m">Coursera · Mar–Sep 2023</div></div></div>
+        <div class="cert"><div class="cert-i">🧠</div><div><div class="cert-n">Introduction to Psychology</div><div class="cert-m">Coursera · Human behaviour in design</div></div></div>
+        <div class="cert"><div class="cert-i">🔬</div><div><div class="cert-n">University of Minnesota: User Design</div><div class="cert-m">Coursera · Research methodology & UX</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section id="skills" class="skills-sec">
+<div class="mw sec">
+  <span class="ey rv">Skills &amp; tools</span>
+  <h2 class="rv">What I bring<br/><em>to the table.</em></h2>
+  <div class="rule rv"></div>
+  <div class="sk-g">
+    <div class="sk-c rv">
+      <div class="sk-ic">🎯</div>
+      <div class="sk-n">UX &amp; Product</div>
+      <div class="sk-tags"><span class="sk-t">Design Thinking</span><span class="sk-t">Problem Framing</span><span class="sk-t">User Journey Mapping</span><span class="sk-t">Flow Design</span><span class="sk-t">Edge Cases</span><span class="sk-t">Error Handling</span><span class="sk-t">Trust-Focused UX</span><span class="sk-t">Decision Architecture</span><span class="sk-t">User Research</span></div>
+    </div>
+    <div class="sk-c rv d2">
+      <div class="sk-ic">✏️</div>
+      <div class="sk-n">UI &amp; Interaction</div>
+      <div class="sk-tags"><span class="sk-t">Visual Hierarchy</span><span class="sk-t">Spacing &amp; Layout</span><span class="sk-t">Multi-step Flows</span><span class="sk-t">Lo–Hi Fidelity</span><span class="sk-t">Prototyping</span><span class="sk-t">Typography</span><span class="sk-t">Colour</span><span class="sk-t">Design Systems</span></div>
+    </div>
+    <div class="sk-c rv d3">
+      <div class="sk-ic">⚙️</div>
+      <div class="sk-n">Tools &amp; Tech</div>
+      <div class="sk-tags"><span class="sk-t">Figma</span><span class="sk-t">FigJam</span><span class="sk-t">Components</span><span class="sk-t">Storyboarding</span><span class="sk-t">Persona Mapping</span><span class="sk-t">HTML &amp; CSS</span><span class="sk-t">JavaScript basics</span><span class="sk-t">4 languages</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════ EXPERIENCE ═══════ -->
+<section id="exp" class="exp">
+<div class="mw sec">
+  <span class="ey rv">Experience</span>
+  <h2 class="rv">Where I've<br/><em>done the work.</em></h2>
+  <div class="rule rv"></div>
+  <div>
+    <div class="exp-row rv">
+      <div><div class="ep">Aug 2025<br/>—<br/>Jan 2026</div></div>
+      <div>
+        <div class="eb">Design</div>
+        <div class="er">Associate UX / UI Designer</div>
+        <div class="ec">Eazyway.io</div>
+        <ul class="epts">
+          <li>Owned the full UX for KYC onboarding and messaging interface — from first wireframe to dev handoff</li>
+          <li>Designed the student internship onboarding flow, reducing drop-off by simplifying a 9-step process</li>
+          <li>Worked directly with founders and engineers in the absence of a senior designer — made UX calls independently</li>
+          <li>Identified a unique systemic issue in referral-based job discovery and presented the solution to stakeholders</li>
+          <li>Collaborated daily with developers to close the gap between designed intent and shipped product</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-row rv d2">
+      <div><div class="ep">Dec 2024<br/>—<br/>May 2025</div></div>
+      <div>
+        <div class="eb">Industry</div>
+        <div class="er">Sales &amp; Application Engineer</div>
+        <div class="ec">Caravan Oil Suppliers Pvt Ltd — Shell Lubricants</div>
+        <ul class="epts">
+          <li>Spent time on-site with industrial customers watching where their actual process broke down — not in meeting rooms, but on the floor</li>
+          <li>Translated complex technical pain points into clear language for management and product teams</li>
+          <li>Built intuition for the human side of B2B decisions: trust, risk, constraints, and hesitation</li>
+          <li>Converted 2 new enterprise customers through understanding their problem first, pitching second</li>
+          <li>This role is why I can find the real problem — I was trained to listen for what people don't say</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+<div class="mw sec">
+  <div class="ct-card rv">
+    <div>
+      <div class="ct-ttl">Let's build<br/>something <em>real.</em></div>
+      <p class="ct-sb">I'm looking for full-time product design roles at companies whose products I actually use and respect. If your team is building something that matters to the person on the other end of the screen — I'd genuinely like to talk.</p>
+    </div>
+    <div class="ct-ls">
+      <a href="/cdn-cgi/l/email-protection#277446444f4e49454e4d4657525517111467404a464e4b0944484a" class="ct-lk">
+        <div class="ct-ico">✉️</div><div><div class="ct-lt"><span class="__cf_email__" data-cfemail="4a192b292223242823202b3a3f387a7c790a2d272b232664292527">[email&#160;protected]</span></div><div class="ct-ld">Always the best way to reach me</div></div>
+      </a>
+      <a href="tel:+919535657931" class="ct-lk">
+        <div class="ct-ico">📞</div><div><div class="ct-lt">+91 95356 57931</div><div class="ct-ld">Bengaluru, Karnataka, India</div></div>
+      </a>
+      <a href="https://sach9n.github.io/Movie-max/" target="_blank" rel="noopener" class="ct-lk">
+        <div class="ct-ico">🎬</div><div><div class="ct-lt">Movie Max — Case Study</div><div class="ct-ld">Cinema seat selection redesign</div></div>
+      </a>
+      <a href="https://sach9n.github.io/Cleartest/" target="_blank" rel="noopener" class="ct-lk">
+        <div class="ct-ico">🩺</div><div><div class="ct-lt">ClearTest — Case Study</div><div class="ct-ld">Medical test booking redesign</div></div>
+      </a>
+      <a href="https://sach9n.github.io/Ecoeats/#overview" target="_blank" rel="noopener" class="ct-lk">
+        <div class="ct-ico">🌿</div><div><div class="ct-lt">EcoEats — Case Study</div><div class="ct-ld">Food delivery cancellation redesign</div></div>
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════ HELLO MODAL ═══════ -->
+<div class="modal-overlay" id="helloModal" role="dialog" aria-modal="true" aria-label="Say hello">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <span class="modal-hand">👋</span>
+    <div class="modal-title">Let's talk.</div>
+    <div class="modal-sub">Pick the way that works for you</div>
+    <div class="modal-links">
+
+      <a class="modal-link" href="https://wa.me/919535657931?text=Hi%20Sachin%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect!" target="_blank" rel="noopener">
+        <div class="ml-icon wa">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/>
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.305A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.076-1.117l-.292-.174-3.03.794.808-2.952-.19-.303A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" fill="#25D366"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ml-label">WhatsApp</div>
+          <div class="ml-value">+91 95356 57931</div>
+        </div>
+        <span class="ml-arrow">→</span>
+      </a>
+
+      <a class="modal-link" href="mailto:sachinbijapur12@gmail.com">
+        <div class="ml-icon mail">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="16" rx="3" stroke="#4A7BF7" stroke-width="1.6" fill="none"/>
+            <path d="M2 7l10 7 10-7" stroke="#4A7BF7" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ml-label">Email</div>
+          <div class="ml-value">sachinbijapur12@gmail.com</div>
+        </div>
+        <span class="ml-arrow">→</span>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="f-logo">Sachin Bijapur</span>
+  <span class="f-txt">Product Designer · UX &amp; UI · Bengaluru · 2026</span>
+  <span class="f-txt">Built with intention.</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let cx=0,cy=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity='1'},{passive:true});
+document.addEventListener('mouseleave',()=>cur.style.opacity='0');
+(function loop(){cx+=(tx-cx)*.13;cy+=(ty-cy)*.13;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.opacity='.32'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.opacity='.5'});
+});
+
+/* ── THEME ── */
+const html=document.documentElement;
+const tIco=document.getElementById('tIco');
+function isDark(){return html.getAttribute('data-theme')==='dark'}
+function setTheme(dark){
+  html.setAttribute('data-theme',dark?'dark':'light');
+  tIco.textContent=dark?'🌙':'☀️';
+  try{localStorage.setItem('sb-th',dark?'dark':'light')}catch(e){}
+}
+// restore saved
+try{const s=localStorage.getItem('sb-th');if(s)setTheme(s==='dark')}catch(e){}
+document.getElementById('tBtn').addEventListener('click',()=>setTheme(!isDark()));
+
+/* ── NAV ── */
+const navEl=document.getElementById('nav');
+const navAs=document.querySelectorAll('.n-links a');
+const ids=['work','about','skills','exp','contact'];
+window.addEventListener('scroll',()=>{
+  navEl.classList.toggle('sc',scrollY>60);
+  let cur='';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&scrollY>=el.offsetTop-130)cur=id});
+  navAs.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* ── REVEAL ── */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.06});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ── HELLO MODAL ── */
+const overlay=document.getElementById('helloModal');
+const openBtn=document.getElementById('sayHelloBtn');
+const closeBtn=document.getElementById('modalClose');
+
+function openModal(){
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+openBtn.addEventListener('click',openModal);
+closeBtn.addEventListener('click',closeModal);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ── FRAME BARS ── */
+setTimeout(()=>{
+  document.querySelectorAll('.fr-fg').forEach(el=>{el.style.width=el.getAttribute('data-w')||'0%'});
+},600);
+</script>
+</body>
+</html>
